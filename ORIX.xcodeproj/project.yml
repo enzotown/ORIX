@@ -1,0 +1,19 @@
+name: ORIX
+options:
+  bundleIdPrefix: com.enzotown
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  ORIX:
+    type: application
+    platform: iOS
+    sources:
+      - path: ORIX
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.enzotown.orix
+        PRODUCT_NAME: ORIX
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: ORIX
+        GENERATE_INFOPLIST_FILE: YES
