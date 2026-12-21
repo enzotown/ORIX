@@ -1,29 +1,37 @@
-# ORIX
+# OrixSign
 
-ORIX is a native SwiftUI iOS app project for managing IPA imports and preparing legitimate app-signing workflows.
+OrixSign is the native SwiftUI iOS/iPadOS app in this repository. It is a separate project from `enzotown/orix-web`.
 
 ## Current foundation
 
-- Native SwiftUI app shell with ORIX dark/purple visual identity.
-- IPA file import using the iOS Files picker.
-- Recent IPA list with file sizes.
-- Dedicated Library, Certificates, and Settings sections.
-- Clear signing-state messaging: importing or repacking an IPA does not cryptographically sign it.
+- Native SwiftUI app target named `OrixSign`.
+- OrixSign bundle identifier: `com.enzotown.orixsign`.
+- iPhone and iPad target, iOS 17+.
+- Dark purple interface, IPA file import, recent-import list, Library, Certificates and Settings sections.
+- Importing or repackaging an IPA is never presented as cryptographic signing.
 
 ## Build
 
-This repository uses XcodeGen to generate the Xcode project:
+```bash
+brew install xcodegen
+xcodegen generate
+open ORIX.xcodeproj
+```
 
-    brew install xcodegen
-    xcodegen generate
-    open ORIX.xcodeproj
+Build the `OrixSign` scheme in Xcode. GitHub Actions also builds the simulator target.
 
-Then select an iOS device or simulator and build in Xcode.
+## Upstream research and licensing
 
-## Signing requirements
+- [Feather](https://github.com/claration/Feather) is GPL-3.0. Any code derived from it must preserve GPL-3.0 obligations and attribution.
+- [KSign](https://github.com/Nyasami/Ksign) identifies GPL-3.0 and BSD-3-Clause licensed components. Each imported component must retain its applicable license and notices.
+- ESign's original app source is not publicly available from its official GitHub organization. OrixSign will not copy proprietary app binaries or misrepresent third-party code as open source. ESign can inform high-level workflow ideas only.
 
-A real iOS signing workflow needs a valid Apple code-signing identity (usually a .p12 export) and a matching provisioning profile. This starter does not claim to sign or install apps yet. Certificate handling, profile validation, entitlements, cryptographic signing, and supported installation/export workflows must be implemented and tested before any signed output is produced.
+OrixSign is an independent project. It is not affiliated with Feather, KSign, or ESign.
 
-## Design reference
+## Signing scope
 
-The original ORIX web project is maintained separately in enzotown/orix-web. This native project starts a SwiftUI implementation rather than embedding the old website.
+The intended workflow is for a user's own legitimate Apple signing identity and matching provisioning profile. The app must verify certificate/profile compatibility and only show a signed state after a real cryptographic signing operation succeeds. It must not use shared leaked certificates or bypass Apple's certificate revocation and trust checks.
+
+## Current status
+
+This branch establishes the OrixSign app identity and build scheme. IPA import is present. Certificate import, provisioning-profile validation, the signing engine, and installation/export still need implementation and device testing.
