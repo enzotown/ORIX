@@ -1,19 +1,19 @@
-name: ORIX
+name: OrixSign
 options:
   bundleIdPrefix: com.enzotown
   deploymentTarget:
     iOS: "17.0"
 targets:
-  ORIX:
+  OrixSign:
     type: application
     platform: iOS
     sources:
       - path: ORIX
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.enzotown.orix
-        PRODUCT_NAME: ORIX
+        PRODUCT_BUNDLE_IDENTIFIER: com.enzotown.orixsign
+        PRODUCT_NAME: OrixSign
         SWIFT_VERSION: 5.9
         TARGETED_DEVICE_FAMILY: "1,2"
-        INFOPLIST_KEY_CFBundleDisplayName: ORIX
+        INFOPLIST_KEY_CFBundleDisplayName: OrixSign
         GENERATE_INFOPLIST_FILE: YES
