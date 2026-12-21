@@ -45,8 +45,8 @@ struct ContentView: View {
                 Image(systemName: "shippingbox.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
             }.frame(width: 42, height: 42)
             VStack(alignment: .leading, spacing: 2) {
-                Text("ORIX").font(.system(size: 21, weight: .black, design: .rounded)).tracking(1.4)
-                Text("APP SIGNING").font(.system(size: 9, weight: .bold)).tracking(2.1).foregroundStyle(.white.opacity(0.45))
+                Text("OrixSign").font(.system(size: 21, weight: .black, design: .rounded)).tracking(1.4)
+                Text("IPA SIGNER").font(.system(size: 9, weight: .bold)).tracking(2.1).foregroundStyle(.white.opacity(0.45))
             }
             Spacer()
             Circle().fill(Color.green).frame(width: 7, height: 7)
@@ -107,7 +107,7 @@ struct ContentView: View {
             Image(systemName: "info.circle.fill").foregroundStyle(accent).font(.system(size: 17))
             VStack(alignment: .leading, spacing: 5) {
                 Text("Signing status").font(.system(size: 13, weight: .bold))
-                Text("IPA import is ready. Cryptographic signing requires a valid Apple signing certificate and matching provisioning profile. ORIX will never label an unsigned file as signed.")
+                Text("IPA import is ready. Cryptographic signing requires a valid Apple signing certificate and matching provisioning profile. OrixSign will never label an unsigned file as signed.")
                     .font(.system(size: 12)).foregroundStyle(.white.opacity(0.52)).fixedSize(horizontal: false, vertical: true)
             }
         }.padding(15).background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 16))
@@ -139,7 +139,7 @@ struct ContentView: View {
 
     private var settingsScreen: some View {
         VStack(alignment: .leading, spacing: 16) {
-            pageTitle("Settings", subtitle: "ORIX app preferences")
+            pageTitle("Settings", subtitle: "OrixSign preferences")
             HStack { Text("Version"); Spacer(); Text("0.1.0 · Foundation").foregroundStyle(.white.opacity(0.5)) }
                 .padding(16).background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
             Text("Files stay on your device unless a future feature explicitly says otherwise.").font(.system(size: 12)).foregroundStyle(.white.opacity(0.45))
