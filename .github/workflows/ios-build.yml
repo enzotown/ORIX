@@ -18,4 +18,4 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build iOS Simulator
-        run: xcodebuild -project ORIX.xcodeproj -scheme ORIX -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -project ORIX.xcodeproj -scheme OrixSign -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
